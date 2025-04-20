@@ -81,13 +81,6 @@ Install dependencies:
 
 ```bash
 bundle install
-yarn install  # if applicable
-```
-
-Set up the database (ensure PostgreSQL is installed and running):
-
-```bash
-rails db:setup
 ```
 
 Run the test suite to verify setup:
