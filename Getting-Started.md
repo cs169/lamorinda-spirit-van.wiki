@@ -1,15 +1,18 @@
 # Ruby and Environment Setup
 
-This guide walks you through setting up a full Ruby on Rails environment to run this project locally, including Ruby, Rails, Node.js, and PostgreSQL.
+This guide walks you through setting up a full Ruby on Rails environment to run this project locally.
 
 ## 🔧 Prerequisites
 
-Ensure you have the following versions installed:
+Before running the application, make sure the following tools are installed with the correct versions:
 
 - **Ruby**: `3.4.1`
 - **Rails**: `7.2.2.1`
 - **Node.js**: `23.10.0`
 - **npm**: `10.9.2`
+
+If your environment already has these versions installed, you may skip ahead to the [✅ Environment Checklist](#-environment-checklist) section.  
+Otherwise, follow the Setup instructions below based on your operating system:
 
 ---
 
@@ -31,7 +34,7 @@ Launch Linux:
 wsl -d Ubuntu
 ```
 
-Then follow the guide **up to the PostgreSQL section**, customizing versions as needed:
+Then follow the guide up to the PostgreSQL section, customizing versions as needed:
 
 ```bash
 mise use --global ruby@3.4.1
@@ -47,7 +50,8 @@ If you're using macOS, follow this guide instead:
 
 👉 https://gorails.com/setup/macos
 
-Ensure Ruby, Node.js, and Rails match the versions listed above.
+You can use any version manager such as `rvm`, `asdf`, or `mise` to install Ruby and Node.js.  
+Make sure to install the correct version to match the project requirements
 
 ---
 
@@ -90,11 +94,12 @@ bundle exec rspec
 bundle exec cucumber
 ```
 
+If any JavaScript-based Cucumber scenarios fail due to browser automation (e.g. autocomplete features), you may need to install and configure ChromeDriver in your environment:
+
+```bash
+sudo apt install -y chromium-driver
+which chromedriver
+chromedriver --version
+```
+
 If all tests pass, you're ready to start developing! 🎉
-
----
-
-## 🔑 Secret Key
-
-Ensure your `.env` or credentials file includes the necessary secret keys.  
-See the team documentation or ask a maintainer if you're missing environment variables.
