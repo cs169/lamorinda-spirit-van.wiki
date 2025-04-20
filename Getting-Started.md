@@ -2,6 +2,8 @@
 
 This guide walks you through setting up a full Ruby on Rails environment to run this project locally.
 
+---
+
 ## 🔧 Prerequisites
 
 Before running the application, make sure the following tools are installed with the correct versions:
@@ -11,24 +13,51 @@ Before running the application, make sure the following tools are installed with
 - **Node.js**: `23.10.0`
 - **npm**: `10.9.2`
 
-If your environment already has these versions installed, you may skip ahead to the [✅ Environment Checklist](#-environment-checklist) section.  
-Otherwise, follow the Setup instructions below based on your operating system:
+You can use a version manager like [`rvm`](https://rvm.io/), [`asdf`](https://asdf-vm.com/), or [`mise`](https://mise.jdx.dev/) to install and manage these versions.
+
+If your environment already has the correct versions installed, skip ahead to the [✅ Environment Checklist](#-environment-checklist) section.  
+Otherwise, follow the setup instructions below based on your operating system.
+
+---
+
+## 🍎 macOS Setup
+
+If you're using macOS, follow this GoRails setup guide:
+
+https://gorails.com/setup/macos
+
+Make sure to use the following versions:
+
+```bash
+mise use --global ruby@3.4.1
+mise use --global node@23.10.0
+gem install rails -v 7.2.2.1
+```
+
+To install Yarn:
+
+```bash
+mise install yarn
+mise use --global yarn
+# or, alternatively
+brew install yarn
+```
 
 ---
 
 ## 💻 Windows Setup (via WSL2)
 
-Follow this GoRails guide to install Ruby on Rails in a WSL (Ubuntu) environment:
+If you're on Windows, we recommend installing Ruby on Rails in a WSL (Ubuntu) environment:
 
-👉 https://gorails.com/setup/windows/11
+https://gorails.com/setup/windows
 
-Install Ubuntu:
+Install Ubuntu (WSL2):
 
 ```bash
 wsl --install -d Ubuntu
 ```
 
-Launch Linux:
+Launch into Linux:
 
 ```bash
 wsl -d Ubuntu
@@ -42,16 +71,12 @@ mise use --global node@23.10.0
 gem install rails -v 7.2.2.1
 ```
 
----
+To install Yarn in WSL:
 
-## 🍎 macOS Setup
-
-If you're using macOS, follow this guide instead:
-
-👉 https://gorails.com/setup/macos
-
-You can use any version manager such as `rvm`, `asdf`, or `mise` to install Ruby and Node.js.  
-Make sure to install the correct version to match the project requirements
+```bash
+mise install yarn
+mise use --global yarn
+```
 
 ---
 
@@ -103,3 +128,8 @@ chromedriver --version
 ```
 
 If all tests pass, you're ready to start developing! 🎉
+
+---
+
+For full development-stage setup, including database initialization commands, see [Development Commands](https://github.com/cs169/lamorinda-spirit-van/wiki/Development‐Commands).  
+For secret key setup and environment variable configuration, refer to [Environment Configuration](https://github.com/cs169/lamorinda-spirit-van/wiki/Environment-Configuration).
