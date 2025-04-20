@@ -34,15 +34,6 @@ mise use --global node@23.10.0
 gem install rails -v 7.2.2.1
 ```
 
-To install Yarn:
-
-```bash
-mise install yarn
-mise use --global yarn
-# or, alternatively
-brew install yarn
-```
-
 ---
 
 ## 💻 Windows Setup (via WSL2)
@@ -69,13 +60,6 @@ Then follow the guide up to the PostgreSQL section, customizing versions as need
 mise use --global ruby@3.4.1
 mise use --global node@23.10.0
 gem install rails -v 7.2.2.1
-```
-
-To install Yarn in WSL:
-
-```bash
-mise install yarn
-mise use --global yarn
 ```
 
 ---
