@@ -10,6 +10,11 @@ You can view all available Rake tasks with:
 rake --tasks
 ```
 
+All-in-one Rake task command that resets the database, runs migrations, seeds, and imports data:
+```bash
+rake setup:all
+```
+
 Standard setup commands:
 ```bash
 # Drop the database (use only if you want to reset from scratch)
