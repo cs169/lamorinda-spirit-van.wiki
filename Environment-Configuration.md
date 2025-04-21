@@ -22,7 +22,8 @@ The following environment variables must be configured in your hosting environme
 
 | Key                         | Example Value           | Description                                                         |
 |----------------------------|-------------------------|---------------------------------------------------------------------|
-| `DATABASE_URL`             | *postgres secret value* | Connection URL for the PostgreSQL database                          |
+| `DATABASE_URL`             | *postgres://...* | Connection URL for the PostgreSQL database                          |
+| `BLAZER_DATABASE_URL`      | *postgres://...*         | Optional override database connection used by the Blazer dashboard |
 | `DEFAULT_FROM_EMAIL`       | *email@example.com*     | Default sender email address for application emails                 |
 | `HOST_DOMAIN`              | *example.com*           | Domain used to generate links and callback URLs                     |
 | `LANG`                     | `en_US.UTF-8`           | Locale setting for the runtime environment                          |
@@ -31,8 +32,9 @@ The following environment variables must be configured in your hosting environme
 | `RAILS_LOG_TO_STDOUT`      | `enable`                | Enables log output to STDOUT (required for Heroku logging)          |
 | `RAILS_MASTER_KEY`         | *secret value*          | Required to decrypt credentials in `config/credentials.yml.enc`     |
 | `RAILS_SERVE_STATIC_FILES` | `enable`                | Allows Rails to serve static files (required for Heroku deployment) |
-| `SENDGRID_PASSWORD`        | *secret value*          | SendGrid API key used for transactional email                       |
 | `SENDGRID_USERNAME`        | `apikey`                | SendGrid username (typically set to `"apikey"`)                     |
+| `SENDGRID_PASSWORD`        | *secret value*          | SendGrid API key used for transactional email                       |
+
 
 
 > In Heroku, these variables are configured under **Settings > Config Vars** in your app dashboard.
