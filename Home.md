@@ -2,7 +2,7 @@
 
 Welcome to the official Wiki for the Lamorinda Spirit Van project!
 
-This project is a Ruby on Rails web application developed to assist dispatchers in scheduling and managing transportation services for senior citizens in the Lamorinda area.
+This project is a Ruby on Rails web application developed to assist in the scheduling and management of transportation services for senior citizens in the Lamorinda area.
 
 ## 📚 Documentation
 
