@@ -43,9 +43,8 @@ The following environment variables must be configured in your hosting environme
 
 ## Microsoft Entra ID (Azure AD) Login Setup
 
-First register the application in Entra ID
+First register the application in [Entra ID](https://entra.microsoft.com/).
 
-1. 
 
 
 
