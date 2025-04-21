@@ -40,4 +40,4 @@ The following environment variables must be configured in your hosting environme
 ---
 
 For full local setup instructions, including Ruby installation, see [Getting Started](https://github.com/cs169/lamorinda-spirit-van/wiki/Getting-Started).  
-For full development-stage setup, including database initialization commands, see [Development Commands](https://github.com/cs169/lamorinda-spirit-van/wiki/Development-Commands).
+For full development-stage setup, including database initialization commands, see [Development](https://github.com/cs169/lamorinda-spirit-van/wiki/Development).
