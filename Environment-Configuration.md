@@ -41,5 +41,15 @@ The following environment variables must be configured in your hosting environme
 
 ---
 
+# Microsoft Entra ID (Azure AD) Login Setup
+
+
+
+
+
+
+
+
+
 For full local setup instructions, including Ruby installation, see [Getting Started](https://github.com/cs169/lamorinda-spirit-van/wiki/Getting-Started).  
 For full development-stage setup, including database initialization commands, see [Development](https://github.com/cs169/lamorinda-spirit-van/wiki/Development).
