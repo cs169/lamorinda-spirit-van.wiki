@@ -21,7 +21,7 @@ The following users are automatically created via `db/seeds.rb` for testing and 
 This option allows new drivers to register using their email and password via the standard Devise registration flow.
 
 - Upon registration, the user is created in the system but **has no role assigned**.
-- Without a role, the user is unable to access any protected areas of the application.
+- Without a role, the user cannot access any part of the application.
 - An **admin** must assign a role to the user via the Admin tab before the user can fully access the system.
 
 Valid roles include: `admin`, `dispatcher`, and `driver`.
@@ -46,7 +46,7 @@ This option enables users to authenticate using their Microsoft account via OAut
 
 - When clicked, it redirects to the official Microsoft login portal for authentication.
 - Once authorized, the system either finds an existing user by email or creates a new one.
-- As with email/password sign-up, the account will have **no role by default** and cannot access protected features.
+- As with email/password sign-up, the account will have **no role by default** and cannot access any part of the application.
 - As with standard sign-up, an admin must assign a role before the user can access any protected areas of the system.
 
 ---
