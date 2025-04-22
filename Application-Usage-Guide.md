@@ -76,12 +76,12 @@ Securely store your secrets using Rails' encrypted credentials:
 
 1. Make sure you have the correct key value in config/master.key.
 2. In your terminal, open credentials editor using your text editor: 
-> For VS Code: EDITOR="code --wait" bin/rails credentials:edit
->
-> For Nano: EDITOR="nano" bin/rails credentials:edit
->
-> For Vim: EDITOR="vim" bin/rails credentials:edit
->
+> 
+>| Text editor  | Command                                           |       
+>|--------------|---------------------------------------------------|
+>| VS Code      | `EDITOR="code --wait" bin/rails credentials:edit` |
+>| Nano         | `EDITOR="nano" bin/rails credentials:edit`        | 
+>| Vim          | `EDITOR="vim" bin/rails credentials:edit`         | 
 
 3. Add the required credentials to the file.
 4. Save and close the editor to re-encrypt the file.
