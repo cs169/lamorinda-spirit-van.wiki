@@ -59,7 +59,7 @@ Step 1: Register Your Application
 Begin by registering your application in Microsoft Entra ID. After registration, configure the following setting:
 
 * Redirect URI (Web): This is the endpoint in your app where Microsoft will redirect users after a successful login. 
-* Format: http://<your-domain>/users/auth/entra_id/callback
+* Format: `http://<your-domain>/users/auth/entra_id/callback`
 > Example: http://localhost:3000/users/auth/entra_id/callback
 
 Step 2: Retrieve Secrets and Credentials
