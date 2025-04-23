@@ -41,16 +41,43 @@ The following environment variables must be configured in your hosting environme
 
 ---
 
-## Microsoft Entra ID (Azure AD) Login Setup
+#### Microsoft Entra ID (Azure AD) Setup 
 
-First register the application in [Entra ID](https://entra.microsoft.com/).
+You must have an account on [Entra ID](https://entra.microsoft.com/).
 
+Step 1: Register Your Application
 
+Begin by registering your application in Microsoft Entra ID. After registration, configure the following setting:
 
+* Redirect URI (Web): This is the endpoint in your app where Microsoft will redirect users after a successful login. 
+* Format: `http://<your-domain>/users/auth/entra_id/callback`
+> Example: http://localhost:3000/users/auth/entra_id/callback
 
+Step 2: Retrieve Secrets and Credentials
 
+* Generate a Client Secret
+> Navigate to Certificates & secrets -> Client secrets, then click + New client secret. Make sure to save the generated value as you won't be able to view it again.
 
+* Retrieve Application (client) ID
+> Located under "Overview" tab of your registered application.
 
+Step 3: Store Credentials in Rails
+
+Securely store your secrets using Rails' encrypted credentials: 
+
+1. Make sure you have the correct key value in config/master.key.
+2. In your terminal, open credentials editor using your text editor: 
+> 
+>| Text editor  | Command                                           |       
+>|--------------|---------------------------------------------------|
+>| VS Code      | `EDITOR="code --wait" bin/rails credentials:edit` |
+>| Nano         | `EDITOR="nano" bin/rails credentials:edit`        | 
+>| Vim          | `EDITOR="vim" bin/rails credentials:edit`         | 
+
+3. Add the required credentials to the file.
+4. Save and close the editor to re-encrypt the file.
+
+---
 
 For full local setup instructions, including Ruby installation, see [Getting Started](https://github.com/cs169/lamorinda-spirit-van/wiki/Getting-Started).  
 For full development-stage setup, including database initialization commands, see [Development](https://github.com/cs169/lamorinda-spirit-van/wiki/Development).
