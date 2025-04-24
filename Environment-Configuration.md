@@ -1,5 +1,3 @@
-# Environment Configuration
-
 This page documents the required environment variables and setup instructions for both local development and production deployment.
 
 ## Local Setup Instructions
@@ -41,7 +39,7 @@ The following environment variables must be configured in your hosting environme
 
 ---
 
-#### Microsoft Entra ID (Azure AD) Setup 
+## Microsoft Entra ID (Azure AD) Setup 
 
 You must have an account on [Entra ID](https://entra.microsoft.com/).
 
