@@ -99,8 +99,8 @@ bundle install
 Run the test suite to verify setup:
 
 ```bash
-bundle exec rspec
-bundle exec cucumber
+rspec
+cucumber
 ```
 
 If any JavaScript-based Cucumber scenarios fail due to browser automation (e.g. autocomplete features), you may need to install and configure ChromeDriver in your environment:
