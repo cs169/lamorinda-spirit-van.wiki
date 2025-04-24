@@ -81,7 +81,7 @@ If you need to manually push local changes to Heroku and reinitialize the remote
 If this is your first time using Heroku CLI on this machine, log in via:
 
 ```
-heroku login
+heroku login -i
 ```
 
 This will open a browser window to authenticate your Heroku account.
@@ -137,9 +137,9 @@ git push heroku 85-feat-password-reset-emails:main
 
 ```
 heroku pg:reset --confirm <your-app-name>
-heroku run rake db:migrate
-heroku run rake db:seed
-heroku run rake import:all
+heroku rake db:migrate
+heroku rake db:seed
+heroku rake import:all
 heroku restart
 ```
 
