@@ -22,7 +22,7 @@ Otherwise, follow the setup instructions below based on your operating system.
 
 ## 🍎 macOS Setup
 
-If you're using macOS, follow this GoRails setup guide:
+If you're using macOS, follow this GoRails setup guide up to the PostgreSQL section:
 
 https://gorails.com/setup/macos
 
