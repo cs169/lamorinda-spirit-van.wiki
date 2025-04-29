@@ -135,12 +135,22 @@ git push heroku 85-feat-password-reset-emails:main
 
 ⚠️ This will **delete all data** in the remote Heroku PostgreSQL database:
 
+If you are using the default remote (heroku):
 ```
-heroku pg:reset --confirm <your-app-name>
-heroku rake db:migrate
-heroku rake db:seed
-heroku rake import:all
+heroku pg:reset --confirm <your-heroku-app-name>
+heroku run rake db:migrate
+heroku run rake db:seed
+heroku run rake import:all
 heroku restart
+```
+
+If you are using a custom remote (e.g., my):
+```
+heroku pg:reset --remote my --confirm <your-heroku-app-name>
+heroku rake db:migrate --remote my
+heroku rake db:seed --remote my
+heroku rake import:all --remote my
+heroku restart --remote my
 ```
 
 ---
