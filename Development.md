@@ -35,6 +35,21 @@ rake import:all
 
 ---
 
+## Saving Blazer Queries
+Blazer queries are stored as model records in the database, they will not persist through database drops, we made a rake script to save and import these queries:
+
+You can save the current blazer queries to blazer_queries.yml:
+```bash
+rake blazer:export
+```
+
+You can import the saved blazer queries to the current database:
+```bash
+rake blazer:import
+```
+
+---
+
 ## Running Tests
 
 Use the following commands to verify that everything is working:
