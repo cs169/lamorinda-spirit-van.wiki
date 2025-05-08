@@ -51,7 +51,29 @@ This option enables users to authenticate using their Microsoft account via OAut
 
 ### Forgot your password?
 
-(*To be documented in a future update.*)
+This option allows users to reset their password if they forget it.
+
+Steps:
+
+1. Enter the email address you use to sign in, then click the `Send me reset password instructions` button.
+<img width="30%" alt="image" src="https://github.com/user-attachments/assets/97508c44-1368-423a-a19a-92782d513e0b" />
+
+2. Check your email inbox for a password reset message.
+
+* If the email appears in your spam or junk folder, first click Looks safe to mark it as trustworthy, then go back to Inbox.
+
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/1314b22f-62d5-443b-a92f-84b848006807" />
+
+3. In the email, click the `Change my password` link.
+
+<img width="50%" alt="image" src="https://github.com/user-attachments/assets/7b974f3a-eae6-48b2-a421-62455d35d761" />
+
+
+4. You will be redirected to a page where you can set a new password.
+
+<img width="30%" alt="image" src="https://github.com/user-attachments/assets/1a592ec6-e048-41b8-ab14-fd7eea752b63" />
+
+5. After resetting, please remember your new password for future logins
 
 ---
 
