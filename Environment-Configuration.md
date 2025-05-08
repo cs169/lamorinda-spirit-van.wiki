@@ -1,38 +1,23 @@
-This page documents the required environment variables and setup instructions for both local development and production deployment.
-
-## Local Setup Instructions
-
-To enable Microsoft login locally, you'll need to configure a few things manually:
-
-### Add `config/master.key`
-
-The `config/master.key` file is required to decrypt Rails credentials but is not tracked by Git.  
-You must either generate it yourself or obtain it from a teammate if it already exists.
-
-> If the contents of `master.key` are updated, be sure to also update the corresponding secret in  
-> **Settings > Security > Secrets and variables > Actions > Repository secrets**.
-
----
+This page documents environment variable configuration for production deployment on Heroku, and setup for local Microsoft login..
 
 ## Heroku Environment Variables
 
-The following environment variables must be configured in your hosting environment (e.g., Heroku, Render, or a local `.env` file):
+The following environment variables must be correctly configured in your Heroku environment before deploying the application:
 
-| Key                         | Example Value           | Description                                                         |
-|----------------------------|-------------------------|---------------------------------------------------------------------|
-| `DATABASE_URL`             | *postgres://...* | Connection URL for the PostgreSQL database                          |
-| `BLAZER_DATABASE_URL`      | *postgres://...*         | Optional override database connection used by the Blazer dashboard |
-| `DEFAULT_FROM_EMAIL`       | *email@example.com*     | Default sender email address for application emails                 |
-| `HOST_DOMAIN`              | *example.com*           | Domain used to generate links and callback URLs                     |
-| `LANG`                     | `en_US.UTF-8`           | Locale setting for the runtime environment                          |
-| `RACK_ENV`                 | `production`            | Rack environment (`development`, `production`, etc.)                |
-| `RAILS_ENV`                | `production`            | Rails environment (`development`, `production`, etc.)               |
-| `RAILS_LOG_TO_STDOUT`      | `enable`                | Enables log output to STDOUT (required for Heroku logging)          |
-| `RAILS_MASTER_KEY`         | *secret value*          | Required to decrypt credentials in `config/credentials.yml.enc`     |
-| `RAILS_SERVE_STATIC_FILES` | `enable`                | Allows Rails to serve static files (required for Heroku deployment) |
-| `SENDGRID_USERNAME`        | `apikey`                | SendGrid username (typically set to `"apikey"`)                     |
-| `SENDGRID_PASSWORD`        | *secret value*          | SendGrid API key used for transactional email                       |
-
+| Key                         | Example Value           | How to Obtain / Configure | Description                                                         |
+|------------------------------|--------------------------|----------------------------|---------------------------------------------------------------------|
+| `DATABASE_URL`               | *postgres://...*         | Provided by Heroku Postgres addon | Connection URL for the PostgreSQL database |
+| `DEFAULT_FROM_EMAIL`         | *dispatch@lovelafayette.org* | Manually set by developer | Default sender email address for application emails |
+| `HOST_DOMAIN`                | *spiritvan.lovelafayette.org* | Manually set based on your deployed app's domain | Domain used to generate links and callback URLs |
+| `LANG`                       | `en_US.UTF-8`            | Manually set (standard value) | Locale setting for the runtime environment |
+| `RACK_ENV`                   | `production`             | Manually set to `production` | Rack environment. Must be `production` in deployment |
+| `RAILS_ENV`                  | `production`             | Manually set to `production` | Rails environment. Must be `production` in deployment |
+| `RAILS_LOG_TO_STDOUT`         | `enabled`                | Manually set to `enabled` | Enables Rails log output to STDOUT (required for Heroku logging) |
+| `RAILS_MASTER_KEY`           | *secret value*           | Copy from `config/master.key` locally | Required to decrypt credentials in `config/credentials.yml.enc` |
+| `RAILS_SERVE_STATIC_FILES`    | `enabled`                | Manually set to `enabled` | Enables Rails to serve static assets directly (required for Heroku deployment) |
+| `SECRET_KEY_BASE`            | *secret value*           | Run `bin/rails secret` locally to generate | Secret key used to verify the integrity of signed cookies |
+| `SENDGRID_PASSWORD`          | *secret value*           | Generate API Key from SendGrid dashboard | SendGrid API key used for sending transactional emails |
+| `SENDGRID_USERNAME`          | `apikey`                 | Typically set to `"apikey"` | SendGrid username for SMTP authentication |
 
 
 > In Heroku, these variables are configured under **Settings > Config Vars** in your app dashboard.
@@ -41,9 +26,26 @@ The following environment variables must be configured in your hosting environme
 
 ## Microsoft Entra ID (Azure AD) Setup 
 
+### Add `config/master.key`  
+
+To enable Microsoft login, you must configure the `RAILS_MASTER_KEY` environment variable with the contents of `config/master.key` when deploying to Heroku.  
+This key allows Rails to decrypt `config/credentials.yml.enc` and load secrets such as `ENTRA_CLIENT_ID`, `ENTRA_CLIENT_SECRET`, and `ENTRA_TENANT_ID` required for Microsoft authentication.
+
+The `config/master.key` file is essential for decrypting Rails credentials and is not tracked by Git.
+- If you are a member of the project takeover team, you should obtain the `master.key` from previous project members or professors.
+- If you are forking the repository for personal development, you can generate your own new `master.key` and `credentials.yml.enc` by following the next section.
+
+> If the `master.key` is updated locally, be sure to also update the corresponding secret in Github:  
+> **Settings > Security > Secrets and variables > Actions > Repository secrets**.
+
+---
+
+
+### Register Microsoft Application and Configure Rails Credentials
+
 You must have an account on [Entra ID](https://entra.microsoft.com/).
 
-Step 1: Register Your Application
+#### Step 1: Register Your Application
 
 Begin by registering your application in Microsoft Entra ID. After registration, configure the following setting:
 
@@ -51,7 +53,7 @@ Begin by registering your application in Microsoft Entra ID. After registration,
 * Format: `http://<your-domain>/users/auth/entra_id/callback`
 > Example: http://localhost:3000/users/auth/entra_id/callback
 
-Step 2: Retrieve Secrets and Credentials
+#### Step 2: Retrieve Secrets and Credentials
 
 * Generate a Client Secret
 > Navigate to Certificates & secrets -> Client secrets, then click + New client secret. Make sure to save the generated value as you won't be able to view it again.
@@ -59,21 +61,32 @@ Step 2: Retrieve Secrets and Credentials
 * Retrieve Application (client) ID
 > Located under "Overview" tab of your registered application.
 
-Step 3: Store Credentials in Rails
+#### Step 3: Store Credentials in Rails
 
-Securely store your secrets using Rails' encrypted credentials: 
+Securely store your secrets using Rails' encrypted credentials:
 
-1. Make sure you have the correct key value in config/master.key.
-2. In your terminal, open credentials editor using your text editor: 
-> 
->| Text editor  | Command                                           |       
->|--------------|---------------------------------------------------|
->| VS Code      | `EDITOR="code --wait" bin/rails credentials:edit` |
->| Nano         | `EDITOR="nano" bin/rails credentials:edit`        | 
->| Vim          | `EDITOR="vim" bin/rails credentials:edit`         | 
+1. Open the credentials editor.
 
-3. Add the required credentials to the file.
-4. Save and close the editor to re-encrypt the file.
+2. In your terminal, run one of the following commands based on your text editor:
+
+| Text Editor | Command |
+|:------------|:--------|
+| VS Code | `EDITOR="code --wait" bin/rails credentials:edit` |
+| Nano | `EDITOR="nano" bin/rails credentials:edit` |
+| Vim | `EDITOR="vim" bin/rails credentials:edit` |
+
+   Rails will automatically create `config/master.key` and `config/credentials.yml.enc` if they do not exist.  
+   The editor will open a temporary plain-text file. After you save and close it, Rails will automatically encrypt the contents back into `credentials.yml.enc`.
+
+3. Add the following credentials to the file:
+   ```yaml
+   ENTRA_CLIENT_ID: your_client_id
+   ENTRA_CLIENT_SECRET: your_client_secret
+   ENTRA_TENANT_ID: your_tenant_id
+   ```
+
+4. Save and close the editor to re-encrypt the credentials.
+
 
 ---
 
