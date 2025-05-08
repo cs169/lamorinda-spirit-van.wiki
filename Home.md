@@ -12,4 +12,4 @@ This project is a Ruby on Rails web application developed to assist in the sched
 - [System Architecture](System-Architecture) – Overview of application structure, models, controllers, services, and data flow
 - [Application Usage Guide](Application-Usage-Guide) – Real world usage overview, sign-in flow, and access control
 - [Feature Guide](Feature-Guide) – Detailed guide on user roles and functional capabilities [blank]
-- [Contributing](Contributing) – Guidelines for contributors [blank]
+- [Contributing](Contributing) – Guidelines for contributors
