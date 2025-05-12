@@ -13,7 +13,7 @@ The following environment variables must be correctly configured in your Heroku 
 | `RACK_ENV`                   | `production`             | Manually set to `production` | Rack environment. Must be `production` in deployment |
 | `RAILS_ENV`                  | `production`             | Manually set to `production` | Rails environment. Must be `production` in deployment |
 | `RAILS_LOG_TO_STDOUT`         | `enabled`                | Manually set to `enabled` | Enables Rails log output to STDOUT (required for Heroku logging) |
-| `RAILS_MASTER_KEY`           | *secret value*           | Copy from `config/master.key` locally | Required to decrypt credentials in `config/credentials.yml.enc` |
+| `RAILS_MASTER_KEY`           | *secret value*           | Copy from Heroku - Config Vars | Required to decrypt credentials in `config/credentials.yml.enc`, also Environment variables for Heroku and Github |
 | `RAILS_SERVE_STATIC_FILES`    | `enabled`                | Manually set to `enabled` | Enables Rails to serve static assets directly (required for Heroku deployment) |
 | `SECRET_KEY_BASE`            | *secret value*           | Run `bin/rails secret` locally to generate | Secret key used to verify the integrity of signed cookies |
 | `SENDGRID_PASSWORD`          | *secret value*           | Generate API Key from SendGrid dashboard | SendGrid API key used for sending transactional emails |
@@ -31,13 +31,13 @@ The following environment variables must be correctly configured in your Heroku 
 To enable Microsoft login, you must configure the `RAILS_MASTER_KEY` environment variable with the contents of `config/master.key` when deploying to Heroku.  
 This key allows Rails to decrypt `config/credentials.yml.enc` and load secrets such as `ENTRA_CLIENT_ID`, `ENTRA_CLIENT_SECRET`, and `ENTRA_TENANT_ID` required for Microsoft authentication.
 
-The `config/master.key` file is essential for decrypting Rails credentials and is not tracked by Git.
-- If you are a member of the project takeover team, you should obtain the `master.key` from previous project members or professors.
+The `config/master.key` file is essential for decrypting Rails credentials and is **not tracked by Git**.
+- If you are a member of the project transition team, retrieve the `RAILS_MASTER_KEY` value from Heroku's Config Vars. Use this value to create a local `config/master.key` file, ensure the pasted content matches exactly.  
 - If you are forking the repository for personal development, you can generate your own new `master.key` and `credentials.yml.enc` by following the next section.
 
-> If the `master.key` is updated locally, be sure to also update the corresponding secret in Github:  
-> **Settings > Security > Secrets and variables > Actions > Repository secrets**.
-
+> If the `master.key` is updated locally, be sure to also update the corresponding secret in Github and Heroku:  
+> GitHub: **Settings > Security > Secrets and variables > Actions > Repository secrets**.  
+> Heroku: **Settings > Config Vars > RAILS_MASTER_KEY**.
 ---
 
 
