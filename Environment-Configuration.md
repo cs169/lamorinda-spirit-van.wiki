@@ -6,17 +6,17 @@ The following environment variables must be correctly configured in your Heroku 
 
 | Key                         | Example Value                                             | How to Obtain / Configure                     | Description                                                         |
 |----------------------------|-----------------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------------|
-| `DATABASE_URL`             | `postgres://uovffr2675d18:p2b907d049d91124eb23db56a2406d56fd2494de85d6cc54c468a8b97fd8c1cf6@ccba8a0vn4fb2p.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com:5432/dese15i8tjc5am`                | Provided by Heroku Postgres addon             | Connection URL for the PostgreSQL database                          |
+| `DATABASE_URL`             | `postgres://...`                | Provided by Heroku Postgres addon             | Connection URL for the PostgreSQL database                          |
 | `DEFAULT_FROM_EMAIL`       | `dispatch@lovelafayette.org`                             | Manually set by developer                     | Default sender email address for application emails                 |
 | `HOST_DOMAIN`              | `http://spiritvan.lovelafayette.org`               | Manually set based on deployed app's domain   | Domain used to generate links and callback URLs                     |
 | `LANG`                     | `en_US.UTF-8`                                             | Manually set (standard value)                 | Locale setting for the runtime environment                          |
 | `RACK_ENV`                 | `production`                                              | Manually set to `production`                  | Rack environment. Must be `production` in deployment                |
 | `RAILS_ENV`                | `production`                                              | Manually set to `production`                  | Rails environment. Must be `production` in deployment               |
 | `RAILS_LOG_TO_STDOUT`      | `enabled`                                                 | Manually set to `enabled`                     | Enables Rails log output to STDOUT (required for Heroku logging)   |
-| `RAILS_MASTER_KEY`         | `72dd651f883b62bd1792ce67f3e1ceeb`                        | Copy from Heroku - Config Vars                | Decrypts credentials in `config/credentials.yml.enc`                |
+| `RAILS_MASTER_KEY`         | `secret value`                        | Copy from Heroku - Config Vars                | Decrypts credentials in `config/credentials.yml.enc`                |
 | `RAILS_SERVE_STATIC_FILES` | `enabled`                                                 | Manually set to `enabled`                     | Enables Rails to serve static assets directly (Heroku requirement) |
-| `SECRET_KEY_BASE`          | `1e616c3715638cb29593b2016180c7e4447b8936044b3a8b8e3153c569fef40d88caa452c27c00d3194188cbe7e7be892bea5c186b1b8a9ed52fa1217be598bd `                | Run `bin/rails secret` locally to generate    | Used to verify integrity of signed cookies                          |
-| `SENDGRID_PASSWORD`        | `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`                | Generate API Key from SendGrid dashboard      | SendGrid API key for transactional emails                           |
+| `SECRET_KEY_BASE`          | `secret value`                | Run `bin/rails secret` locally to generate    | Used to verify integrity of signed cookies                          |
+| `SENDGRID_PASSWORD`        | `secret value`                | Generate API Key from SendGrid dashboard      | SendGrid API key for transactional emails                           |
 | `SENDGRID_USERNAME`        | `apikey`                                                  | Typically set to `"apikey"`                   | SendGrid username for SMTP auth                                     |
 
 
