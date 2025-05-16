@@ -4,20 +4,20 @@ This page documents environment variable configuration for production deployment
 
 The following environment variables must be correctly configured in your Heroku environment before deploying the application:
 
-| Key                         | Example Value           | How to Obtain / Configure | Description                                                         |
-|------------------------------|--------------------------|----------------------------|---------------------------------------------------------------------|
-| `DATABASE_URL`               | *postgres://...*         | Provided by Heroku Postgres addon | Connection URL for the PostgreSQL database |
-| `DEFAULT_FROM_EMAIL`         | *dispatch@lovelafayette.org* | Manually set by developer | Default sender email address for application emails |
-| `HOST_DOMAIN`                | *spiritvan.lovelafayette.org* | Manually set based on your deployed app's domain | Domain used to generate links and callback URLs |
-| `LANG`                       | `en_US.UTF-8`            | Manually set (standard value) | Locale setting for the runtime environment |
-| `RACK_ENV`                   | `production`             | Manually set to `production` | Rack environment. Must be `production` in deployment |
-| `RAILS_ENV`                  | `production`             | Manually set to `production` | Rails environment. Must be `production` in deployment |
-| `RAILS_LOG_TO_STDOUT`         | `enabled`                | Manually set to `enabled` | Enables Rails log output to STDOUT (required for Heroku logging) |
-| `RAILS_MASTER_KEY`           | *secret value*           | Copy from Heroku - Config Vars | Required to decrypt credentials in `config/credentials.yml.enc`, also Environment variables for Heroku and Github |
-| `RAILS_SERVE_STATIC_FILES`    | `enabled`                | Manually set to `enabled` | Enables Rails to serve static assets directly (required for Heroku deployment) |
-| `SECRET_KEY_BASE`            | *secret value*           | Run `bin/rails secret` locally to generate | Secret key used to verify the integrity of signed cookies |
-| `SENDGRID_PASSWORD`          | *secret value*           | Generate API Key from SendGrid dashboard | SendGrid API key used for sending transactional emails |
-| `SENDGRID_USERNAME`          | `apikey`                 | Typically set to `"apikey"` | SendGrid username for SMTP authentication |
+| Key                         | Example Value                                             | How to Obtain / Configure                     | Description                                                         |
+|----------------------------|-----------------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------------|
+| `DATABASE_URL`             | `postgres://uovffr2675d18:p2b907d049d91124eb23db56a2406d56fd2494de85d6cc54c468a8b97fd8c1cf6@ccba8a0vn4fb2p.cluster-czrs8kj4isg7.us-east-1.rds.amazonaws.com:5432/dese15i8tjc5am`                | Provided by Heroku Postgres addon             | Connection URL for the PostgreSQL database                          |
+| `DEFAULT_FROM_EMAIL`       | `dispatch@lovelafayette.org`                             | Manually set by developer                     | Default sender email address for application emails                 |
+| `HOST_DOMAIN`              | `http://spiritvan.lovelafayette.org`               | Manually set based on deployed app's domain   | Domain used to generate links and callback URLs                     |
+| `LANG`                     | `en_US.UTF-8`                                             | Manually set (standard value)                 | Locale setting for the runtime environment                          |
+| `RACK_ENV`                 | `production`                                              | Manually set to `production`                  | Rack environment. Must be `production` in deployment                |
+| `RAILS_ENV`                | `production`                                              | Manually set to `production`                  | Rails environment. Must be `production` in deployment               |
+| `RAILS_LOG_TO_STDOUT`      | `enabled`                                                 | Manually set to `enabled`                     | Enables Rails log output to STDOUT (required for Heroku logging)   |
+| `RAILS_MASTER_KEY`         | `72dd651f883b62bd1792ce67f3e1ceeb`                        | Copy from Heroku - Config Vars                | Decrypts credentials in `config/credentials.yml.enc`                |
+| `RAILS_SERVE_STATIC_FILES` | `enabled`                                                 | Manually set to `enabled`                     | Enables Rails to serve static assets directly (Heroku requirement) |
+| `SECRET_KEY_BASE`          | `1e616c3715638cb29593b2016180c7e4447b8936044b3a8b8e3153c569fef40d88caa452c27c00d3194188cbe7e7be892bea5c186b1b8a9ed52fa1217be598bd `                | Run `bin/rails secret` locally to generate    | Used to verify integrity of signed cookies                          |
+| `SENDGRID_PASSWORD`        | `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`                | Generate API Key from SendGrid dashboard      | SendGrid API key for transactional emails                           |
+| `SENDGRID_USERNAME`        | `apikey`                                                  | Typically set to `"apikey"`                   | SendGrid username for SMTP auth                                     |
 
 
 > In Heroku, these variables are configured under **Settings > Config Vars** in your app dashboard.
@@ -92,3 +92,26 @@ Securely store your secrets using Rails' encrypted credentials:
 
 For full local setup instructions, including Ruby installation, see [Getting Started](https://github.com/cs169/lamorinda-spirit-van/wiki/Getting-Started).  
 For full development-stage setup, including database initialization commands, see [Development](https://github.com/cs169/lamorinda-spirit-van/wiki/Development).
+
+---
+
+## SendGrid Add-on Setup
+
+If you continue to use the same Heroku container, there should be no need to change these settings. However, if the need arises, here's how to access the SendGrid account and add a new verified domain.
+
+(written May 15 2025, prone to website UI changes)
+1. go to the “spiritvan” container on Heroku
+2. go to the “Resources” tab
+3. *click on “Twilio SendGrid”
+4. this should take you to a “welcome” page
+5. in the sidebar on the left, click “Settings”
+6. in the dropdown, click “Sender Authentication”
+7. click “Get Started” for “Domain Authentication”, which is marked as “recommended”
+8. on the page there’s a dropdown to select a “DNS host”, show this to IT and ask who their DNS host is
+9. after selecting their DNS host, click “next”
+10. enter “your new domain address” for “Domain You Send From” and click “next”
+11. there should be a table of DNS records, show this to city IT and ask them to add it to their host’s DNS section
+12. if they can do this on the spot, tick the checkbox in step 2 and click “verify”
+13. if all records report success then we’re all set up
+
+*: If the add-on is not in the container, go to Heroku marketplace and install it.
