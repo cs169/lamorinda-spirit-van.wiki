@@ -4,20 +4,21 @@ This page documents environment variable configuration for production deployment
 
 The following environment variables must be correctly configured in your Heroku environment before deploying the application:
 
-| Key                         | Example Value                                             | How to Obtain / Configure                     | Description                                                         |
-|----------------------------|-----------------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------------|
-| `DATABASE_URL`             | `postgres://...`                | Provided by Heroku Postgres addon             | Connection URL for the PostgreSQL database                          |
-| `DEFAULT_FROM_EMAIL`       | `dispatch@lovelafayette.org`                             | Manually set by developer                     | Default sender email address for application emails                 |
-| `HOST_DOMAIN`              | `http://spiritvan.lovelafayette.org`               | Manually set based on deployed app's domain   | Domain used to generate links and callback URLs                     |
-| `LANG`                     | `en_US.UTF-8`                                             | Manually set (standard value)                 | Locale setting for the runtime environment                          |
-| `RACK_ENV`                 | `production`                                              | Manually set to `production`                  | Rack environment. Must be `production` in deployment                |
-| `RAILS_ENV`                | `production`                                              | Manually set to `production`                  | Rails environment. Must be `production` in deployment               |
-| `RAILS_LOG_TO_STDOUT`      | `enabled`                                                 | Manually set to `enabled`                     | Enables Rails log output to STDOUT (required for Heroku logging)   |
-| `RAILS_MASTER_KEY`         | `secret value`                        | Copy from Heroku - Config Vars                | Decrypts credentials in `config/credentials.yml.enc`                |
-| `RAILS_SERVE_STATIC_FILES` | `enabled`                                                 | Manually set to `enabled`                     | Enables Rails to serve static assets directly (Heroku requirement) |
-| `SECRET_KEY_BASE`          | `secret value`                | Run `bin/rails secret` locally to generate    | Used to verify integrity of signed cookies                          |
-| `SENDGRID_PASSWORD`        | `secret value`                | Generate API Key from SendGrid dashboard      | SendGrid API key for transactional emails                           |
-| `SENDGRID_USERNAME`        | `apikey`                                                  | Typically set to `"apikey"`                   | SendGrid username for SMTP auth                                     |
+| Key                         | Example Value                                | How to Obtain / Configure               | Description                                                         |
+|----------------------------|----------------------------------------------|-----------------------------------------|---------------------------------------------------------------------|
+| `DATABASE_URL`             | `postgres://...`                             | Provided by Heroku Postgres addon       | Connection URL for the PostgreSQL database                          |
+| `DEFAULT_FROM_EMAIL`       | `dispatch@lovelafayette.org`                | Manually set by developer               | Default sender email address for application emails                 |
+| `HOST_DOMAIN`              | `http://spiritvan.lovelafayette.org`        | Manually set based on deployed domain   | Domain used to generate links and callback URLs                     |
+| `LANG`                     | `en_US.UTF-8`                                | Manually set (standard value)           | Locale setting for the runtime environment                          |
+| `RACK_ENV`                 | `production`                                 | Manually set to `production`            | Rack environment. Must be `production` in deployment                |
+| `RAILS_ENV`                | `production`                                 | Manually set to `production`            | Rails environment. Must be `production` in deployment               |
+| `RAILS_LOG_TO_STDOUT`      | `enabled`                                    | Manually set to `enabled`               | Enables Rails log output to STDOUT (required for Heroku logging)   |
+| `RAILS_MASTER_KEY`         | `secret value`                               | Copy from Heroku - Config Vars          | Decrypts credentials in `config/credentials.yml.enc`                |
+| `RAILS_SERVE_STATIC_FILES` | `enabled`                                    | Manually set to `enabled`               | Enables Rails to serve static assets directly (Heroku requirement) |
+| `SECRET_KEY_BASE`          | `secret value`                               | Run `bin/rails secret` locally          | Used to verify integrity of signed cookies                          |
+| `SENDGRID_PASSWORD`        | `secret value`                               | Generate API Key from SendGrid dashboard| SendGrid API key for transactional emails                           |
+| `SENDGRID_USERNAME`        | `apikey`                                     | Typically set to `"apikey"`             | SendGrid username for SMTP auth                                     |
+
 
 
 > In Heroku, these variables are configured under **Settings > Config Vars** in your app dashboard.
@@ -45,7 +46,7 @@ The `config/master.key` file is essential for decrypting Rails credentials and i
 
 You must have an account on [Entra ID](https://entra.microsoft.com/).
 
-#### Step 1: Register Your Application
+**Step 1: Register Your Application**
 
 Begin by registering your application in Microsoft Entra ID. After registration, configure the following setting:
 
@@ -53,7 +54,7 @@ Begin by registering your application in Microsoft Entra ID. After registration,
 * Format: `http://<your-domain>/users/auth/entra_id/callback`
 > Example: http://localhost:3000/users/auth/entra_id/callback
 
-#### Step 2: Retrieve Secrets and Credentials
+**Step 2: Retrieve Secrets and Credentials**
 
 * Generate a Client Secret
 > Navigate to Certificates & secrets -> Client secrets, then click + New client secret. Make sure to save the generated value as you won't be able to view it again.
@@ -61,7 +62,7 @@ Begin by registering your application in Microsoft Entra ID. After registration,
 * Retrieve Application (client) ID
 > Located under "Overview" tab of your registered application.
 
-#### Step 3: Store Credentials in Rails
+**Step 3: Store Credentials in Rails**
 
 Securely store your secrets using Rails' encrypted credentials:
 
