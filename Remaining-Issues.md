@@ -1,4 +1,4 @@
-# Remaining Issues
+# Remaining Issues - Ordered by Priority
 
 ## ‼️High Priority
 
