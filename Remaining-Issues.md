@@ -72,11 +72,11 @@
 
 ***
 
-### [UI] Turn DataTable Checkboxes into Toggles in Separate Container (unfinished: Chang)
+### [UI] Turn DataTable Checkboxes into Toggles in Separate Container
 
-📝Description: 
+📝Description: Make DataTable column visibility into toggle buttons (and potentially search bars) and have them be on a separate container from the DataTable.
 
-✅Suggestion: 
+✅Suggestion: Have a button somewhere on the table that the user clicks, and a dropdown will show up with all the toggles. Or, do a side-by-side view where one side contains all the toggles and other filter options while the other side is the table.
 
 🗣️Comment: 
 
