@@ -56,6 +56,7 @@ The project workflow was divided into three main phases:
   - Implemented user role-based access control.
   - Contributed to mobile UI improvements.
   - Initialized GitHub Wiki documentation.
+  - Create Just-the-Docs to maintain help documentation.
 
 ---
 
