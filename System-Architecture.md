@@ -93,3 +93,11 @@ This page provides an overview of the key directories and files in the `lamorind
 |----------------|-------------|
 | `coverage/`    | Code coverage reports (SimpleCov, HTML reports). |
 | `log/`         | Runtime logs for development and test environments. |
+
+---
+
+## 📄 Help Documentaion
+
+| Path           | Description |
+|----------------|-------------|
+|`just_the_docs/`| Use Just the Docs to manage help documentaions. |
