@@ -87,6 +87,23 @@ This report shows line-by-line test coverage for the codebase, including both RS
 
 ---
 
+## Running Just the Docs
+
+We use [Just the Docs](https://just-the-docs.github.io/just-the-docs/) to manage the user instruction site.  
+If the application changes in a way that affects user behavior, the corresponding help documentation should be updated. 
+
+To run the documentation site locally, use the following commands:
+
+```
+cd just_the_docs
+bundle exec jekyll server
+```
+
+The documentation is published online via [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow).
+We adopt the "Publishing with a custom GitHub Actions workflow" approach for deployment.
+
+---
+
 ## Deploying to Heroku (Manual Workflow)
 
 If you need to manually push local changes to Heroku and reinitialize the remote database, follow the steps below.
