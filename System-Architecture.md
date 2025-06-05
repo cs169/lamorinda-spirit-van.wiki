@@ -96,8 +96,8 @@ This page provides an overview of the key directories and files in the `lamorind
 
 ---
 
-## 📄 Help Documentaion
+## 📄 Help Documentation
 
 | Path           | Description |
 |----------------|-------------|
-|`just_the_docs/`| Use Just the Docs to manage help documentaions. |
+|`docs/`| Use Just the Docs to manage help documentations. |
