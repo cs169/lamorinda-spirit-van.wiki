@@ -95,7 +95,7 @@ If the application changes in a way that affects user behavior, the correspondin
 To run the documentation site locally, use the following commands:
 
 ```
-cd just_the_docs
+cd docs
 bundle exec jekyll server
 ```
 
