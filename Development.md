@@ -95,12 +95,12 @@ If the application changes in a way that affects user behavior, the correspondin
 To run the documentation site locally, use the following commands:
 
 ```
-cd docs
+cd just_the_docs
 bundle exec jekyll server
 ```
 
-The documentation is published online via [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch).
-We adopt the "Publishing from a branch" approach for deployment.
+The documentation is published online via [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow).
+We adopt the "Publishing with a custom GitHub Actions workflow" approach for deployment.
 
 ---
 
