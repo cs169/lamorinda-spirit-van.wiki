@@ -21,15 +21,6 @@
 🗣️Comment: This might self-resolve with model relation changes.
 
 ***
-
-### [UI] Improve DataTable Page Buttons
-
-📝Description: There is no need to display all page number buttons.
-
-✅Suggestion: Display the last two pages and the next two pages, then use “...” to represent everything else.
-
-🗣️Comment: Make sure this component does not move with the table itself.
-
 ## ⚠️Medium Priority
 
 ### [feat] Addresses Link to Google Map
