@@ -2,51 +2,208 @@ This page documents useful commands you may need when working on the Lamorinda S
 
 ---
 
-## Database Setup (Development)
-Run these commands after cloning the project and installing dependencies to initialize your local database:
+# Rake Tasks Reference
 
-You can view all available Rake tasks with:
-```bash
-rake --tasks
-```
+This project includes several custom rake tasks for data import, database management, and maintenance. All CSV data files live in `lib/tasks/` (for development) or can be placed in `/tmp/` (for production).
 
-All-in-one Rake task command that resets the database, runs migrations, seeds, and imports data:
+---
+
+## 1. `setup:all` — Full Database Reset & Import
+
+**File:** `lib/tasks/setup_and_import.rake`
+
+**What it does:** A nuclear option that completely rebuilds the database from scratch. It drops the database, recreates it, runs all migrations, seeds it, and then runs the full data import pipeline (`import:all`).
+
+**Invoke:**
+
 ```bash
 rake setup:all
 ```
 
-Standard setup commands:
+**Warning:** This destroys all existing data. Use with care, especially in production.
+
+**Execution order:**
+
+1. `db:drop`
+2. `db:create`
+3. `db:migrate`
+4. `db:seed`
+5. `import:all`
+
+---
+
+## 2. `import:all` — Run the Full Import Pipeline
+
+**File:** `lib/tasks/import.rake`
+
+**What it does:** Orchestrates the complete data import in the correct dependency order. Imports drivers first, then passengers, then rides month-by-month (Jan, Feb, March, April), and finally Blazer dashboard queries.
+
+**Invoke:**
+
 ```bash
-# Drop the database (use only if you want to reset from scratch)
-rake db:drop
-
-# Create the database
-rake db:create
-
-# Run all migrations
-rake db:migrate
-
-# Seed with base data
-rake db:seed
-
-# Import mock address, passenger, and ride data
 rake import:all
+```
+
+**Execution order:**
+
+1. `import:drivers`
+2. `import:real_passengers`
+3. `import:rides_month[jan]`
+4. `import:rides_month[feb]`
+5. `import:rides_month[march]`
+6. `import:rides_month[april]`
+7. `blazer:import`
+
+**Note:** If you add new months of ride data, you need to add additional `invoke`/`reenable` lines to this file.
+
+---
+
+## 3. `import:drivers` — Import Driver Records
+
+**File:** `lib/tasks/import_drivers.rake`
+
+**What it does:** Imports driver records from `lib/tasks/drivers.csv`. Uses `find_or_initialize_by` on the driver name, so it is safe to re-run (it updates existing drivers rather than creating duplicates).
+
+**Invoke:**
+
+```bash
+rake import:drivers
+```
+
+**CSV location:** `lib/tasks/drivers.csv`
+
+**CSV columns:** `name`, `email`, `phone`, `active`
+
+---
+
+## 4. `import:real_passengers` — Import Passenger & Address Records
+
+**File:** `lib/tasks/import_passengers.rake`
+
+**What it does:** Imports passengers and their home addresses from `lib/tasks/REAL_passengers_data.csv`. Creates `Address` records first (finding existing matches by street/city/zip), then creates `Passenger` records linked to those addresses. Runs inside a database transaction for consistency.
+
+**Invoke:**
+
+```bash
+rake import:real_passengers
+```
+
+**CSV location:** `lib/tasks/REAL_passengers_data.csv`
+
+**CSV columns:** `Name`, `Address`, `City`, `Zip`, `Phone`, `Alt Phone`, `Bday`, `Race`, `Hispanic`, `Wheelchair`, `Low Income`, `Disabled`, `Caregiver`, `Notes`, `Email`, `Date Registered`, `Audit: Date, Status`, `LMV Member`, `Returned Mail Updates`, `Rqsted Newsletter by EMAIL`
+
+**Important:** This task does **not** deduplicate passengers on re-run. Running it twice will create duplicate passenger records. Always run `setup:all` or clear passengers manually before re-importing.
+
+---
+
+## 5. `import:rides_month[month]` — Import Rides & Shifts for a Given Month
+
+**File:** `lib/tasks/import_rides.rake`
+
+**What it does:** The largest and most complex import task. Imports ride and shift data from a month-specific CSV file. It is **idempotent per month** — it deletes all existing rides/shifts for that month's `source` tag before importing, so it can be safely re-run.
+
+The task runs in three passes:
+
+1. **Pass 1 — Addresses:** Parses destination addresses from the CSV and creates/matches `Address` records using smart matching (exact match, then street+city match, then name-based fuzzy match).
+2. **Pass 2 — Shifts:** Creates `Shift` records linking drivers to dates, shift types, and van numbers.
+3. **Pass 3 — Rides:** Creates `Ride` records, interpreting multi-stop journeys. Handles single rides, round trips, and multi-destination chains. Links sequential rides via `next_ride_id`.
+
+**Invoke:**
+
+```bash
+rake import:rides_month[jan]
+rake import:rides_month[february]
+rake import:rides_month[march]
+rake import:rides_month[april]
+```
+
+**CSV file resolution order (first match wins):**
+
+1. `/tmp/rides_{month}.csv` (e.g., `/tmp/rides_january.csv`)
+2. `/tmp/rides_{abbrev}.csv` (e.g., `/tmp/rides_jan.csv`)
+3. `lib/tasks/rides_{month}.csv`
+4. `lib/tasks/rides_{abbrev}.csv`
+
+**Key behaviors:**
+
+- The `source` tag is set to `{month}_2024` (e.g., `jan_2024`). Existing data with that source is deleted before import.
+- Driver names from the CSV are normalized via a `DRIVER_NAME_MAPPING` hash (e.g., `"John S"` maps to `"John S."`, `"Anne"` maps to `"Anna Wah"`). If you add new drivers with informal names in the CSV, add them to this mapping.
+- Passenger names are converted from `"Last, First"` CSV format to `"First Last"` for database lookup.
+- The `ride_count` column determines how many individual ride legs to create per row (1 = one-way, 2 with 1 destination = round trip, etc.).
+
+**Prerequisites:** Drivers and passengers must be imported first (`import:drivers`, `import:real_passengers`).
+
+---
+
+## 6. `import:status` — Show Import Status & Usage Help
+
+**File:** `lib/tasks/import_rides.rake` (bottom of file)
+
+**What it does:** Displays a summary of what months have already been imported (ride and shift counts per source), plus usage examples.
+
+**Invoke:**
+
+```bash
+rake import:status
 ```
 
 ---
 
-## Saving Blazer Queries
-Blazer queries are stored as model records in the database, they will not persist through database drops, we made a rake script to save and import these queries:
+## 7. `import:data[file_path,model_name]` — Generic CSV-to-Model Importer
 
-You can save the current blazer queries to blazer_queries.yml:
+**File:** `lib/tasks/import_data.rake`
+
+**What it does:** A generic, model-agnostic CSV importer. Give it any CSV file and an ActiveRecord model name, and it dynamically maps CSV column headers to model attributes (converting header names to `snake_case`). Handles type coercion for integers, floats, booleans, dates, and datetimes based on the model's column types.
+
+**Invoke:**
+
 ```bash
-rake blazer:export
+rake import:data['db/passengers.csv','Passenger']
+rake import:data['path/to/file.csv','ModelName']
 ```
 
-You can import the saved blazer queries to the current database:
+**Note:** This is a utility/convenience task. The more specialized importers above are preferred for production data since they handle edge cases, deduplication, and relationships.
+
+---
+
+## 8. `blazer:export` / `blazer:import` — Backup & Restore Blazer Dashboard Queries
+
+**File:** `lib/tasks/blazer_backup.rake`
+
+**What it does:** Exports all Blazer SQL queries (name, description, statement, data source) to a `blazer_queries.yml` YAML file, or imports them back. Uses `find_or_create_by!` on the query name during import, so it will not create duplicates.
+
+**Invoke:**
+
 ```bash
+# Export all Blazer queries to blazer_queries.yml
+rake blazer:export
+
+# Import Blazer queries from blazer_queries.yml
 rake blazer:import
 ```
+
+**File location:** `blazer_queries.yml` in the project root.
+
+---
+
+## Typical Workflow for a Fresh Setup
+
+```bash
+# 1. Full reset: drop DB, migrate, seed, and import everything
+rake setup:all
+
+# 2. Or, if the DB already exists and is migrated, just import:
+rake import:all
+
+# 3. Check what has been imported:
+rake import:status
+```
+
+## Adding a New Month of Ride Data
+
+1. Place the CSV file as `lib/tasks/rides_{month}.csv` (e.g., `rides_may.csv`).
+2. Run `rake import:rides_month[may]`.
+3. If you want it included in the `import:all` pipeline, add `invoke`/`reenable` lines to `lib/tasks/import.rake`.
 
 ---
 
