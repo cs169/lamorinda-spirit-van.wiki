@@ -72,3 +72,7 @@ The project workflow was divided into three main phases:
   - Designed the `Ride` model and related functionalities.
   - Developed ride-related data tables.
   - Coordinated directly with the client.
+
+
+This page also documents the contributions of each team member to the _Lamorinda Spirit Van_ project, developed during the _Spring 2026 CS169L_ course at UC Berkeley.
+
