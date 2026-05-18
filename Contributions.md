@@ -4,10 +4,10 @@ This page documents the contributions of each team member to the _Lamorinda Spir
 - **Course:** CS169L Spring 2026 - [Software Engineering Team Project](https://classes.berkeley.edu/content/2025-spring-compsci-169l-001-dis-001)
 - **Professors:** Michael Ball, Armando Fox (provided comprehensive guidance throughout the development process)
 - **Client:** Riki (provided clear and detailed requirements)
-- **Team Docs:** [Docs](https://TO be added)
-- **Team Presentation Powerpoint:** [PPT](https://TO be added)
+- **Team Docs:** [Team Spirit Meeting Notes](https://docs.google.com/document/d/1cbTmAPneXuAXdnMg_0yJbIk3UfTVTBMTh5JIiAjEL-4/edit?usp=sharing); [Inner Docs](https://docs.google.com/document/d/175SDobLjwremQVuf8AwLhaiSXC9vENE_zMGOY7beLVg/edit?usp=sharing)
+- **Team Presentation Powerpoint:** [PPT](https://docs.google.com/presentation/d/1Hsb5a09fWxgM24DNWPdVXeSlzTd8rDAQoyzfPtSiuN8/edit?usp=sharing)
 - **Team Members:** From left to right,
-
+<!-- ...pic here... -->
 
 * Nick Yin (he/him, [n1qqq@berkeley.edu](mailto:n1qqq@berkeley.edu))
 * Merlin Mo (he/him, [merlin@berkeley.edu](mailto:merlin@berkeley.edu))
@@ -19,54 +19,27 @@ This page documents the contributions of each team member to the _Lamorinda Spir
 
 ## Team Contributions
 
-The project workflow was divided into three main phases:
-
-
 - **[Ryan Tran](https://github.com/rytradmin1)**
   - Fixed Shift Calendar shift template creation error page bug.
   - Fixed load times for Rides and Passengers pages through adding Datatables pagination.
-  - Added test cases for 99% codecov.
+  - Added test cases for 99% `codecov`.
   - Fixed bugs for optional address name and phone fields in passengers. 
   - Added memorization to linked list elements.
 
-- **[XueZhao Fang](https://github.com/XZhaoF)**
-  - Designed the `Passenger` model and `Address` model.
-  - Integrated Blazer for data reporting and created the report generation page.
-  - Helped set up the initial navigation bar layout.
+- **[Nick Yin](https://github.com/n1qqq)**
+  - Added tests for 100% `codecov` (tho later dropped to 99.86% for some reason unknown).
+  - Collaborated on implementing `Duplicate` an existing `Ride` functionality.
+  - Collaborated on implementing generate fake data (for local testing purpose).
+  - Fixed a bug where submission upon editing an existing `Ride` with illegal addresses would result in the loss of the `Ride` (or actually, parts of the linked `Rides`).
+  - Modified `Address` model to include `name` field in database query (thus allowing multi-existence of addresses: same `street`, `city`, `zip`, different `name`s).
+  - Added property `active` to `Passenger`.
+  - Made `autocomplete` start query after typing-in 2+ characters (rather than 1 character).
+  - Made inactive `Driver`s unqueryable in `Ride`.
+  - Made inactive `Passenger`s unsearchable in `Ride`.
 
 ---
 
-- **[Daniel Tan](https://github.com/DanielQLTan)**
-  - Developed the `Feedback`, `Shift`, and `User` models.
-  - Built the login system using Devise.
-  - Implemented password reset email functionality.
-  - Improved mobile UI responsiveness.
-  - Managed GitHub issues after each meeting.
-  - Coordinated domain name application and deployment.
-
-- **[Zhixia Lin](https://github.com/ZhixiaLin)** 
-  - Built the `Driver` model and related functionalities. 
-  - Designed key parts of the `Shift` model.
-  - Developed and displayed the shifts calendar.
-  - Implemented user role-based access control.
-  - Contributed to mobile UI improvements.
-  - Initialized GitHub Wiki documentation.
-  - Create Just-the-Docs to maintain help documentation.
-
----
-
-- **[Wilson Lai](https://github.com/wilsonylai)**
-  - Designed the `Ride` model and related functionalities.
-  - Developed ride-related data tables.
-  - Integrated Microsoft login using OAuth 2.0.
-  - Assisted with domain name application and deployment.
-
-- **[Chang Lu](https://github.com/clu723)**
-  - Designed the `Ride` model and related functionalities.
-  - Developed ride-related data tables.
-  - Coordinated directly with the client.
-
-
+## Overview Archive (2025)
 - **Course:** CS169L Spring 2025 - [Software Engineering Team Project](https://classes.berkeley.edu/content/2025-spring-compsci-169l-001-dis-001)
 - **Professors:** Michael Ball, Armando Fox (provided comprehensive guidance throughout the development process)
 - **Client:** Riki (provided clear and detailed requirements)
