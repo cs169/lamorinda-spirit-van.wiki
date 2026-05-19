@@ -4,17 +4,17 @@
 ## Epics and Major Features Completed
 ### Epics
 **(Ride) Duplicate A Ride** (New Functionality)
-* User can click `Duplicate` button to get a pre-filled template of `New Ride`.
+* User can click the `Duplicate` button to get a pre-filled template of `New Ride`.
 * See Issue [#217](https://github.com/cs169/lamorinda-spirit-van/issues/217) (sub-issues [#233](https://github.com/cs169/lamorinda-spirit-van/issues/233), [#234](https://github.com/cs169/lamorinda-spirit-van/issues/234), [#235](https://github.com/cs169/lamorinda-spirit-van/issues/235)); PRs [#254](https://github.com/cs169/lamorinda-spirit-van/pull/254), [#269](https://github.com/cs169/lamorinda-spirit-van/pull/269), [#270](https://github.com/cs169/lamorinda-spirit-van/pull/270).
 
 **(Rides, Passengers) Pagination** re-using DataTables (Functionality Update)
-* Instead of having webpage froze and drearily waiting ~7 sec at `Passengers Index` or ~25 sec at `Rides Index` (do notice the web browsers hard-coded a 30-second response timeout) on their first boot, users (`dispatcher`/`admin`) now have almost instantaneous feedback when they start a new logged-in session fresh.
-* **Tips**: To make `export` **CSV/Excel** still pull for all valid query (a.k.a. bypass hard-coded pagination limit 100), we made the decision to make a server-side rendering. However, as the query size goes big, worst case background process time would again be ~25 seconds, as of without pagination. (This will never time out though, since the webpage functions as usual after user triggers `export`. Nonetheless, it would be way better to switch to a rails-side rendering.)  (**Print (PDF)** is not affected; it will only process up to 100 entries and is expected.)
+* Instead of having the webpage freeze and drearily waiting ~7 sec at `Passengers Index` or ~25 sec at `Rides Index` (do notice the web browsers hard-coded a 30-second response timeout) on their first boot, users (`dispatcher`/`admin`) now have almost instantaneous feedback when they start a new logged-in session fresh.
+* **Tips**: To make `export` **CSV/Excel** still pull for all valid queries (a.k.a. bypass hard-coded pagination limit 100), we decided to make a server-side rendering. However, as the query size goes big, the worst-case background process time would again be ~25 seconds, as of without pagination. (This will never time out, though, since the webpage functions as usual after the user triggers `export`. Nonetheless, it would be way better to switch to a Rails-side rendering.)  (**Print (PDF)** is not affected; it will only process up to 100 entries and is expected.)
 * See Issues [#261](https://github.com/cs169/lamorinda-spirit-van/issues/261) (forfeited; decided NOT to use `pagy` gem), [#287](https://github.com/cs169/lamorinda-spirit-van/issues/287), [#312](https://github.com/cs169/lamorinda-spirit-van/issues/312), [#319](https://github.com/cs169/lamorinda-spirit-van/issues/319); PRs [#284](https://github.com/cs169/lamorinda-spirit-van/pull/284), [#313](https://github.com/cs169/lamorinda-spirit-van/pull/313), [#321](https://github.com/cs169/lamorinda-spirit-van/pull/321).
 
 **(Blazer) Reports** (Functionality Update)
-* Admin has access to `Blazer` gem and run pre-coded `SQL` queries to download reports of various needs.
-* This is separate from ruby-on-rails app development itself. For more info, see <!-- SOMEONE FILL THIS OUT PLZZZZZ -->.
+* Admin has access to the `Blazer` gem and runs pre-coded `SQL` queries to download reports of various needs.
+* This is separate from Ruby on Rails app development itself. For more info, see <!-- SOMEONE FILL THIS OUT PLZZZZZ -->.
 
 ### Features
 **(Ride) Reorder Stops** (New Functionality)
@@ -26,12 +26,12 @@
 * See Issue [#218](https://github.com/cs169/lamorinda-spirit-van/issues/218), PR [#223](https://github.com/cs169/lamorinda-spirit-van/pull/223).
 
 **(Driver) Clickable Links** of Phone Numbers and Addresses (Functionality Update)
-* User can click the link to dial / navigate. We provide options of `Google Map`/`Apple Map` for drivers to choose from.
+* User can click the link to dial/navigate. We provide options of `Google Map`/`Apple Map` for drivers to choose from.
 * See Issue [#219](https://github.com/cs169/lamorinda-spirit-van/issues/219), PR [#222](https://github.com/cs169/lamorinda-spirit-van/pull/222).
 
 **(Shift) Notes - Save button Color and Size Change** (Functionality Update)
 * We changed the `save button` to normal size, filled green.
-* **Tips**: It would be better if it could `auto-save` user's inputs, since drivers might have to navigate away for info on other pages (on their mobile devices! That's why it becomes difficult for them to apply alternative techniques like opening new pages or so). Yet this functionality receives the least privilege.
+* **Tips**: It would be better if it could `auto-save` users` inputs, since drivers might have to navigate away for info on other pages (on their mobile devices! That's why it becomes difficult for them to apply alternative techniques like opening new pages or so). Yet this functionality receives the least privilege.
 * See Issue [#227](https://github.com/cs169/lamorinda-spirit-van/issues/227), PR [#255](https://github.com/cs169/lamorinda-spirit-van/pull/255).
 
 **(Rides, Passengers) Button Layout** (Functionality Update)
@@ -44,17 +44,40 @@
 * See Issue [#307](https://github.com/cs169/lamorinda-spirit-van/issues/307), PRs [#309](https://github.com/cs169/lamorinda-spirit-van/pull/309), [#310](https://github.com/cs169/lamorinda-spirit-van/pull/310).
 
 **(Address) Adjust Address Model** to Include `Name` Field in Database Query Param (Functionality Update)
-* User can now create multiple addresses with same `zip`, `city`, `street`, different `name`s (e.g. `(Lafey Cal Apt. 9) 123 Main St.` v.s. `(Lafey Cal Apt. 10) 123 Main St.`), which was unintuitively not possible before.
+* User can now create multiple addresses with the same `zip`, `city`, `street`, different `names` (e.g., `(Lafey Cal Apt. 9) 123 Main St.` v.s. `(Lafey Cal Apt. 10) 123 Main St.`), which was unintuitively not possible before.
 * See Issues [#285](https://github.com/cs169/lamorinda-spirit-van/issues/285), [#302](https://github.com/cs169/lamorinda-spirit-van/issues/302), PRs [#286](https://github.com/cs169/lamorinda-spirit-van/pull/286), [#305](https://github.com/cs169/lamorinda-spirit-van/pull/305).
 
 **(Passenger) Add Property `Active`** to `Passenger` Model (New Functionality)
 * Add `active` property to individual passengers for further extensions.
-* **Tips**: Now `Passenger` model aligns up better with `Driver` model, do we really want a similar `active/inactive` split view for Passenger's Index page? Or, do we want a separate archive page? See more in discussions thread in Issue [#264](https://github.com/cs169/lamorinda-spirit-van/issues/264).
+* **Tips**: Now `Passenger` model aligns up better with `Driver` model, do we really want a similar `active/inactive` split view for Passenger's Index page? Or, do we want a separate archive page? See more in the discussion thread in Issue [#264](https://github.com/cs169/lamorinda-spirit-van/issues/264).
 * See Issue [#297](https://github.com/cs169/lamorinda-spirit-van/issues/297), PR [#303](https://github.com/cs169/lamorinda-spirit-van/pull/303).
 
 **(Ride) Make `Inactive` Drivers/Passengers Unqueryable/Unsearchable** (Functionality Update)
-* Since lists got sooo looooong already, this functionality patch works as a solid workaround regarding archived passengers as we were unable to sort out a proper solution regarding `passengers archive page`. See more in discussions thread in Issue [#264](https://github.com/cs169/lamorinda-spirit-van/issues/264).
+* Since lists got sooo looooong already, this functionality patch works as a solid workaround regarding archived passengers, as we were unable to sort out a proper solution regarding the `passengers archive page`. See more in the discussion thread in Issue [#264](https://github.com/cs169/lamorinda-spirit-van/issues/264).
 * See Issues [#296](https://github.com/cs169/lamorinda-spirit-van/issues/296), [#298](https://github.com/cs169/lamorinda-spirit-van/issues/298), PRs [#301](https://github.com/cs169/lamorinda-spirit-van/pull/301), [#317](https://github.com/cs169/lamorinda-spirit-van/pull/317).
+
+## Report Guide
+
+* Most Important Reporting Rule
+All reports should only pull rides with the status code Email sent.
+
+* Important Data Sources
+Typical report queries use these tables:
+
+rides
+passengers
+drivers
+shifts
+feedbacks
+addresses
+
+Common joins:
+
+FROM rides
+JOIN passengers ON passengers.id = rides.passenger_id
+LEFT JOIN drivers ON drivers.id = rides.driver_id
+LEFT JOIN feedbacks ON feedbacks.ride_id = rides.id
+LEFT JOIN addresses ON addresses.id = rides.dest_address_id
 
 ## Future Work
 See [Remaining Issues](https://github.com/cs169/lamorinda-spirit-van/wiki/Remaining-Issues) Wiki Section.
