@@ -14,7 +14,7 @@
 
 **(Blazer) Reports** (Functionality Update)
 * Admin has access to the `Blazer` gem and runs pre-coded `SQL` queries to download reports of various needs.
-* This is separate from Ruby on Rails app development itself. For more info, see <!-- SOMEONE FILL THIS OUT PLZZZZZ -->.
+* This is separate from Ruby on Rails app development itself. For more info, see [[Report Guide|Spring-2026-Team-Report#Report Guide]]<!-- SOMEONE FILL THIS OUT PLZZZZZ -->.
 
 ### Features
 **(Ride) Reorder Stops** (New Functionality)
@@ -59,41 +59,42 @@
 ## Report Guide
 
 ### Most Important Reporting Rule: 
-* All reports should only pull rides with the status code Email sent.
+* All reports should only pull rides with the status code **Email sent**.
 
 ### Important Data Sources
 * Typical report queries use these tables:
-`rides`
-`passengers`
-`drivers`
-`shifts`
-`feedbacks`
-`addresses`
+    * `rides`
+    * `passengers`
+    * `drivers`
+    * `shifts`
+    * `feedbacks`
+    * `addresses`
 
 ### Core Reports Requested
 
-1. 5310 Report: The 5310 report is a semiannual report. Most of the report is approved by the customer, but one main problem remains:
-  * Service Hours: The needed data is not in the database. The `hours` column remains empty most of the time. The customer is thinking about either using the van drop-off time minus the van pick-up time (both are in the driver-written note) or adding up each trip's service time (in the driver-written note)
+**5310 Report**
+* The 5310 report is a semiannual report. Most of the report is approved by the customer, but one main problem remains:
+    * Service Hours: The needed data is not in the database. The `hours` column remains empty most of the time. The customer is thinking about either using the van drop-off time minus the van pick-up time (both are in the driver-written note) or adding up each trip's service time (in the driver-written note)
 
-2. Volunteer Hours Report
-  * Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info
+**Volunteer Hours Report**
+* Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info
 
-3. CDBG Report
-  * Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info
+**CDBG Report**
+* Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info
 
-4. Rides by City / Ride Type by Month
-  * The customer approves the current report. Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info
+**Rides by City / Ride Type by Month**
+* The customer approves the current report. Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info
 
-5. Trends
-  * Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info
+**Trends**
+* Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info
 
-6. Shuttle Report & Community Foundation Report:
-  * Both reports account for complimentary rides. The Foundation Report is more general, while the shuttle report specifically filters for shopping rides on Wednesdays. Two main problems remain:
+**Shuttle Report & Community Foundation Report**
+* Both reports account for complimentary rides. The Foundation Report is more general, while the shuttle report specifically filters for shopping rides on Wednesdays. Two main problems remain:
     1. We can't generally identify if a ride is complimentary or not. Please talk to the customer to think of a solution. Consider adding new types for rides/new columns for the database
     2. The cost column represents the fare that might have been collected if the rides were not complimentary. Currently, the information is missing because the fare amount is 0 for all complimentary rides. Talk to the customer to discuss where to collect and store the needed information.
 
 ## Future Work
-See [Remaining Issues](https://github.com/cs169/lamorinda-spirit-van/wiki/Remaining-Issues) Wiki Section.
+See [[Remaining Issues]] Wiki Section.
 
 ## Advice and Notes to the Next Team
 
