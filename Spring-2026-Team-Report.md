@@ -9,7 +9,9 @@
 
 **(Rides, Passengers) Pagination** re-using DataTables (Functionality Update)
 * Instead of having the webpage freeze and drearily waiting ~7 sec at `Passengers Index` or ~25 sec at `Rides Index` (do notice the web browsers hard-coded a 30-second response timeout) on their first boot, users (`dispatcher`/`admin`) now have almost instantaneous feedback when they start a new logged-in session fresh.
-* **Tips**: To make `export` **CSV/Excel** still pull for all valid queries (a.k.a. bypass hard-coded pagination limit 100), we decided to make a server-side rendering. However, as the query size goes big, the worst-case background process time would again be ~25 seconds, as of without pagination. (This will never time out, though, since the webpage functions as usual after the user triggers `export`. Nonetheless, it would be way better to switch to a Rails-side rendering.)  (**Print (PDF)** is not affected; it will only process up to 100 entries and is expected.)
+* **Tips**: To make `export` **CSV/Excel** still pull for all valid queries (a.k.a. bypass hard-coded pagination limit 100), we decided to make a server-side rendering. However, as the query size goes big, the worst-case background process time would again be ~25 seconds, as of without pagination.
+    * This will never time out, though, since the webpage functions as usual after the user triggers `export`. Nonetheless, it would be way better to switch to a Rails-side rendering.
+    * **Print (PDF)** is not affected; it will only process up to 100 entries and is expected.
 * See Issues [#261](https://github.com/cs169/lamorinda-spirit-van/issues/261) (forfeited; decided NOT to use `pagy` gem), [#287](https://github.com/cs169/lamorinda-spirit-van/issues/287), [#312](https://github.com/cs169/lamorinda-spirit-van/issues/312), [#319](https://github.com/cs169/lamorinda-spirit-van/issues/319); PRs [#284](https://github.com/cs169/lamorinda-spirit-van/pull/284), [#313](https://github.com/cs169/lamorinda-spirit-van/pull/313), [#321](https://github.com/cs169/lamorinda-spirit-van/pull/321).
 
 **(Blazer) Reports** (Functionality Update)
@@ -74,23 +76,23 @@
 
 **5310 Report**
 * The 5310 report is a semiannual report. Most of the report is approved by the customer, but one main problem remains:
-    * Service Hours: The needed data is not in the database. The `hours` column remains empty most of the time. The customer is thinking about either using the van drop-off time minus the van pick-up time (both are in the driver-written note) or adding up each trip's service time (in the driver-written note)
+    * Service Hours: The needed data is not in the database. The `hours` column remains empty most of the time. The customer is thinking about either using the van drop-off time minus the van pick-up time (both are in the driver-written note) or adding up each trip's service time (in the driver-written note).
 
 **Volunteer Hours Report**
-* Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info
+* Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info.
 
 **CDBG Report**
-* Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info
+* Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info.
 
 **Rides by City / Ride Type by Month**
-* The customer approves the current report. Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info
+* The customer approves the current report. Please refer to [`@jliu6184`](https://github.com/jliu6184) for more info.
 
 **Trends**
-* Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info
+* Please refer to [`@AlisaIsGodly`](https://github.com/AlisaIsGodly) for more info.
 
 **Shuttle Report & Community Foundation Report**
 * Both reports account for complimentary rides. The Foundation Report is more general, while the shuttle report specifically filters for shopping rides on Wednesdays. Two main problems remain:
-    1. We can't generally identify if a ride is complimentary or not. Please talk to the customer to think of a solution. Consider adding new types for rides/new columns for the database
+    1. We can't generally identify if a ride is complimentary or not. Please talk to the customer to think of a solution. Consider adding new types for rides/new columns for the database.
     2. The cost column represents the fare that might have been collected if the rides were not complimentary. Currently, the information is missing because the fare amount is 0 for all complimentary rides. Talk to the customer to discuss where to collect and store the needed information.
 
 ## Future Work
