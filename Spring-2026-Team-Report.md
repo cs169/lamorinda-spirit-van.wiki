@@ -56,7 +56,7 @@
 
 **(Ride) Make `Inactive` Drivers/Passengers Unqueryable/Unsearchable** (Functionality Update)
 * Since lists got sooo looooong already, this functionality patch works as a solid workaround regarding archived passengers, as we were unable to sort out a proper solution regarding the `passengers archive page`. See more in the discussion thread in Issue [#264](https://github.com/cs169/lamorinda-spirit-van/issues/264).
-* See Issues [#296](https://github.com/cs169/lamorinda-spirit-van/issues/296), [#298](https://github.com/cs169/lamorinda-spirit-van/issues/298), PRs [#301](https://github.com/cs169/lamorinda-spirit-van/pull/301), [#317](https://github.com/cs169/lamorinda-spirit-van/pull/317).
+* See Issues [#296](https://github.com/cs169/lamorinda-spirit-van/issues/296), [#298](https://github.com/cs169/lamorinda-spirit-van/issues/298), [#323](https://github.com/cs169/lamorinda-spirit-van/issues/323), PRs [#301](https://github.com/cs169/lamorinda-spirit-van/pull/301), [#317](https://github.com/cs169/lamorinda-spirit-van/pull/317), [#324](https://github.com/cs169/lamorinda-spirit-van/pull/324).
 
 ## Report Guide
 
