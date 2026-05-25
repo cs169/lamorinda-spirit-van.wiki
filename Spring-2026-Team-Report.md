@@ -54,7 +54,7 @@
 * **Tips**: Now `Passenger` model aligns up better with `Driver` model, do we really want a similar `active/inactive` split view for Passenger's Index page? Or, do we want a separate archive page? See more in the discussion thread in Issue [#264](https://github.com/cs169/lamorinda-spirit-van/issues/264).
 * See Issue [#297](https://github.com/cs169/lamorinda-spirit-van/issues/297), PR [#303](https://github.com/cs169/lamorinda-spirit-van/pull/303).
 
-**(Ride) Make `Inactive` Drivers/Passengers Unqueryable/Unsearchable** (Functionality Update)
+**(Ride, Shift, ShiftTemplate) Make `Inactive` Drivers/Passengers Unqueryable/Unsearchable** (Functionality Update)
 * Since lists got sooo looooong already, this functionality patch works as a solid workaround regarding archived passengers, as we were unable to sort out a proper solution regarding the `passengers archive page`. See more in the discussion thread in Issue [#264](https://github.com/cs169/lamorinda-spirit-van/issues/264).
 * See Issues [#296](https://github.com/cs169/lamorinda-spirit-van/issues/296), [#298](https://github.com/cs169/lamorinda-spirit-van/issues/298), [#323](https://github.com/cs169/lamorinda-spirit-van/issues/323), PRs [#301](https://github.com/cs169/lamorinda-spirit-van/pull/301), [#317](https://github.com/cs169/lamorinda-spirit-van/pull/317), [#324](https://github.com/cs169/lamorinda-spirit-van/pull/324).
 
@@ -99,5 +99,6 @@
 See [[Remaining Issues]] Wiki Section.
 
 ## Advice and Notes to the Next Team
+* Communicate with your customer in advance about academic holidays and stuff (like Spring Break).
 
 _Last updated by [`@n1qqq`](https://github.com/n1qqq)_
