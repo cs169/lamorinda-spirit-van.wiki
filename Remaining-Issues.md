@@ -2,101 +2,65 @@
 
 ## ‼️High Priority
 
-### [bug] Update Shift Feedback Redirection Logic
+### [bug]
 
-📝Description: Currently, when updating shift feedback, clicking the "Save" button will always redirect to the "today" page using today's date, regardless of the corresponding shift's date.
+📝Description:
 
-✅Suggestion: Use whatever redirection logic the "Back" button is using, which functions correctly.
+✅Suggestion:
 
-🗣️Comment: It is unlikely that a driver will fill out shift feedback of another day, but just to make redirection logic consistent this is important to fix, should be an easy fix too.
+🗣️Comment:
+
+***
+
+### [bug]
+
+📝Description:
+
+✅Suggestion:
+
+🗣️Comment:
 
 ***
 
-### [bug] Fix Shift Timeline (#135)
-
-📝Description: Right now if we have two shifts on the same day, only the second shift's timeline/note will appear.
-
-✅Suggestion: Only allow one shift per driver per day.
-
-🗣️Comment: This might self-resolve with model relation changes.
-
-***
 ## ⚠️Medium Priority
 
-### [feat] Addresses Link to Google Map
+### [validation] Invalid Dates / Times Cleaning
 
-📝Description: Make addresses that appear on driver's phone screen links to Google Map locations with the same addresses. This makes it easier for them to click and start navigating.
+📝Description
 
-✅Suggestion: Replace text with hyperlink to Google Map page with modified URL that shows the corresponding location.
+* Current app contains unreasonable `date` / `time` strings, like `year 20269`.
 
-🗣️Comment: 
+✅Suggestion
 
-***
+* From Prof. Armando Fox:
 
-### [feat] Today's Drivers (#134)
+    * change the validations on inputting dates so that at the time of input, it is validated as a valid datetime. Note that you don't necessarily need to use dropdowns to enter the date - people can still enter it by hand as a string, as long as it is unambiguously parsable. It will still be stored as a string in the usual way for now.
 
-📝Description: Right now drivers can see all other drivers. The customer requested a place where the drivers can only see all other drivers of a certain day (usually today). This saves them some scrolling.
+    * create a code path that brings up a list of all rides that have at least 1 **_invalid_** date time, to give the opportunity to fix it. The idea is that you can do it a few at a time. Combined with the input validation, eventually all dates will be strings that are valid and parsable.
 
-✅Suggestion: Copy and modify the existing page with a date filter.
+    * create a **feature-flag-protected code path** that affects each place that time field is referenced. If the feature flag is on, the value is referenced from the new datetime-typed column; if off, it uses existing code. This would apply both to input dates being stored in the new column and displayed dates being read from the new column.
 
-🗣️Comment: Remember to keep the current all driver page.
+    * when the `invalid dates` report shows zero rides with invalid dates, run a migration that adds a datetime-typed DB column, converts all `date` / `time` strings and re-stores them in the table into that new datetime column. Then immediately turn on the feature flag.
 
-***
+    * once things are looking good, remove the **old (feature-flagged) code path** entirely.
 
-### [feat] Duplicate Ride (#45)
+    * and run a migration to delete the old string-valued date attribute of the `rides table`.
 
-📝Description: The customer requested a feature where they can create a new ride by using an existing ride as template.
+🗣️Comment 
 
-✅Suggestion: Have a "Duplicate" button for each ride that will take the user to ride creation page with prefilled info.
+* (Armando) It's a multipart migration and so could be the subject of an epic with sub-issues.  I'm assuming the only place this happens is the rides table, but if not, just replace `rides table` with the correct table name(s) in my description.
 
-🗣️Comment: 
+* This would make a good **epic** to add to the working copy of the repo.
 
-***
-
-### [feat] Waitlist/Cancellation Views (#46)
-
-📝Description: Create waitlist view, showing passengers that are on the waitlist. Create cancellation views, showing rides that were cancelled.
-
-✅Suggestion: 
-
-🗣️Comment: A lower priority choice is to add the functionality that identifies passengers who cancelled many times.
 
 ***
-
-### [UI] Turn DataTable Checkboxes into Toggles in Separate Container
-
-📝Description: Make DataTable column visibility into toggle buttons (and potentially search bars) and have them be on a separate container from the DataTable.
-
-✅Suggestion: Have a button somewhere on the table that the user clicks, and a dropdown will show up with all the toggles. Or, do a side-by-side view where one side contains all the toggles and other filter options while the other side is the table.
-
-🗣️Comment: 
 
 ## ☕️Low Priority
 
-### [feat] Suggested Destinations (#57)
+### [feature]
 
-📝Description: When assigning rides, suggest destinations based on popular locations.
+📝Description:
 
-✅Suggestion: Make suggestions base off of ride history on most popular locations.
+✅Suggestion:
 
 🗣️Comment: 
-
-***
-
-### [feat] Ride Drafting (#60)
-
-📝Description: Rides can be draft rides for those that are scheduled far later, which need to be reconfirmed.
-
-✅Suggestion: Contact the customer for more details.
-
-🗣️Comment: We're not sure if this feature is needed anymore.
-
-***
-
-### [feat] Auto Send Emails to Drivers (#108)
-
-📝Description: The dispatchers send emails to drivers to confirm schedules. This process should be able to be automated.
-
-✅Suggestion: Email sending is already setup, so just generate content with a template and initiate the sending.
-
-🗣️Comment: An alternative would be to show dispatchers the email content so they can copy over and manually send the emails.
