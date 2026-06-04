@@ -2,23 +2,54 @@
 
 ## ‼️High Priority
 
-### [bug]
+### [bug] Several Columns in `Rides` and `Passengers` Index Pages are not Searchable
 
-📝Description:
+📝Description
 
-✅Suggestion:
+* It happens after applying `datatable` pagination. 
 
-🗣️Comment:
+* Most columns are affected.
+
+* Columns properly functioning (not comprehensive) - Check those for expected behaviors:
+    * `Last Name`
+    * `First Name`
+    * (Rides)`date`
+    * (Rides)`Driver(s)`
+    * (Rides)`Van(s)`
+    * (Rides)`Status`
+    * (Passengers)`Phone`
+    * (Passengers)`Alternative Phone`
+    * (Passengers)`Requested Newsletter`
+
+✅Suggestion
+
+* Test which columns are affected first; Then fix one. Then fix all.
+
+🗣️Comment
+
+* Former logic (before applying pagination) fails since some data DNE till render time.
+
+* Some columns are **not orderable** as a result as well. Should it be fixed if applicable, though their usage are less common (say, usually folks order by date and search anything else, rather than order by something like van number - just type the number and search!).
 
 ***
 
-### [bug]
+### [enhancement] Export/Download `Excel`/`CSV` Compatibility
 
-📝Description:
+📝Description
 
-✅Suggestion:
+* Before applying `datatable` pagination, `Passengers` Index page takes up to 7 sec, and `Rides` Index page takes up to 20+ sec to load. Webpages froze as data are being processed. But back then, data export takes less than 1 sec.
 
-🗣️Comment:
+* After pagination, both `Passengers` and `Rides` Index pages takes 1 sec to load. But we have to rewrite the export logic to not export data paginated-only but globally (upon query conditions).
+
+✅Suggestion
+
+* Currently, we use **server-side** rendering. As user clicks the 2 buttons, server does some background work, whereas the webpage does not freeze; meanwhile, users can even send requests to modify the database. After up to 20+ sec, a download task would be created, and finishes immediately.
+
+* An ultimate(?) solution would be to use **rails-side** rendering instead.
+
+🗣️Comment
+
+* You may add some small improvements like dim-out the button or flash a notice to notify users that they triggered the download action. This should be helpful both before and after your switch to **rails-side** rendering.
 
 ***
 
@@ -57,10 +88,36 @@
 
 ## ☕️Low Priority
 
-### [feature]
+### [feature] Add Animation or Flash Notice when Swapping/Removing Stops
 
-📝Description:
+📝Description
 
-✅Suggestion:
+✅Suggestion
 
-🗣️Comment: 
+🗣️Comment
+
+***
+
+### [codebase] Refactor `datatable` Pagination Logic
+
+📝Description
+
+* In `rides_controller.rb` and `passengers_controller.rb`, pagination logic should be factored out.
+
+✅Suggestion
+
+* Factor into `helper`, or create new files.
+
+🗣️Comment
+
+***
+
+### [codebase] Refactor `shift` and `shift template` Code
+
+📝Description
+
+* Align `before` and different route handling logic with those in `Rides`, `Passengers`, and else.
+
+✅Suggestion
+
+🗣️Comment
